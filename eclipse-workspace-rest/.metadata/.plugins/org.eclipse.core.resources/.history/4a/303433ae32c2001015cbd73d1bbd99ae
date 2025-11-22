@@ -1,0 +1,27 @@
+import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.equalTo;
+
+import files.payloadData;
+import io.restassured.RestAssured;
+
+public class addPlace {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+		// given - All input details
+		// when - Submit the API, http method & resources
+		// then - Validate the response
+
+		RestAssured.baseURI = "https://rahulshettyacademy.com";
+		given().log().all().queryParam("key", "qaclick123")
+		.header("Content-Type", "application/json")
+		.body(payloadData.uploadBody())
+		.then().log().all().assertThat().statusCode(200)
+		.body("scope", equalTo("APP"))
+		.header("Server", "Apache/2.4.52 (Ubuntu)");
+		
+
+	}
+
+}
